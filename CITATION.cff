@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "rcf-analysis: a radiochromic film analysis pipeline"
+abstract: >-
+  Extracts the colour distribution of radiochromic film scans, derives a colour
+  reference per condition, isolates the exposed region using spherical masks in
+  RGB space, and measures its geometry and colour response across a dose series.
+authors:
+  - family-names: Namolosanu
+    given-names: Vlad
+license: BSD-3-Clause
+repository-code: "https://github.com/Vlad-Namo/rcf-analysis"
+keywords:
+  - radiochromic film
+  - dosimetry
+  - image analysis

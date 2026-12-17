@@ -1,0 +1,67 @@
+# Copy to config.toml and edit. Every key here is a default — omit what you
+# don't change. Each stage hashes only the sections it reads, so editing one
+# section does not invalidate another stage's cached output.
+
+[paths]
+input    = "Input"
+internal = "Internal"
+output   = "Output"
+
+[colour_space]
+# "separate": every condition gets its own colour reference.
+# "shared":   conditions sharing a leading name segment pool their colours,
+#             e.g. y_s and y_m both resolve to space "y". Only conditions in
+#             the same space are directly comparable.
+mode = "separate"
+
+[colours]
+min_count = 5        # drop colours seen fewer times than this, per space
+
+[background]
+# Placeholder detection: colours with every channel at or above 255 - cube_side
+# are treated as background. Only used when no reference images are supplied
+# under Input/<condition>/background/. See PLANNED.md.
+cube_side = 100
+
+[corners]
+padding = 20         # RGB units added around the colour cloud's bounding box
+
+[sweep]
+n = 200                  # radius steps when sweeping the spherical mask
+flat_threshold = 0.01    # trim curve ends where consecutive counts differ by
+                         # less than this fraction of the maximum count
+
+[measure]
+method             = "circle_minus_mask"   # or "xor", or "both"
+window_pct         = 0.5
+gradient_tolerance = 0.4
+angle_step         = 1.0                   # degrees, for the chord scan
+debug              = false                 # also save the raw lower/upper mask edges
+
+[dose]
+method = "grid"      # "grid" (vectorised, chunked) or "perpixel" (one optimiser call per pixel)
+n_grid = 2000
+
+[histograms]
+bin_size = 1
+
+[workspace]
+reuse_identical = true   # identical config reuses its directory instead of a new one
+keep_configs    = 5      # prune oldest config directories beyond this
+
+# Modes are named stage lists. Run one with `rcf <mode>`.
+[modes]
+default = ["colours", "background", "corners", "measure", "aggregate"]
+all = [
+    "colours", "background", "corners", "measure", "aggregate",
+    "channels", "calibrate", "dose", "histograms", "sweep2d", "cloud",
+]
+
+# Selections choose which images the pooled stages run over. `colours` and
+# `corners` always use the full dataset regardless, so the colour reference
+# stays stable. Run one with `rcf --selection <name>`.
+[selections]
+all = {}
+# quick = { condition = "yellow", limit = 3 }
+# d1n   = { condition = ["y_s", "y_m"] }
+# top   = { dose = [100, 150] }

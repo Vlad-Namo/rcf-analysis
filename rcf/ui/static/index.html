@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rcf-analysis</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>rcf-analysis</h1>
+  <nav>
+    <button data-panel="projects">Projects</button>
+    <button data-panel="input">Input</button>
+    <button data-panel="config">Config</button>
+    <button data-panel="run">Run</button>
+    <button data-panel="results">Results</button>
+  </nav>
+  <span class="project">project <b id="current"></b></span>
+</header>
+
+<main>
+  <section id="panel-projects">
+    <ul id="project-list" class="rows"></ul>
+    <form id="new-project">
+      <input id="new-name" placeholder="new project name" required autocomplete="off">
+      <button>create</button>
+    </form>
+    <p class="hint">A project is <code>Projects/&lt;name&gt;/</code> with its own
+      <code>Input/</code>, <code>Internal/</code>, <code>Output/</code> and <code>config.toml</code>.</p>
+  </section>
+
+  <section id="panel-input" hidden>
+    <div id="input-summary"></div>
+    <h3>Import a directory</h3>
+    <p class="hint">Expected layout: <code>&lt;condition&gt;/&lt;dose&gt;/&lt;replicate&gt;.png</code>,
+      dose <code>0</code> for controls, <code>3x50</code> for three fractions of fifty.
+      Importing clears this project's generated results.</p>
+    <div class="browser">
+      <code id="browse-path"></code>
+      <ul id="browse-list" class="rows"></ul>
+      <button id="import">import this directory</button>
+    </div>
+  </section>
+
+  <section id="panel-config" hidden>
+    <div class="split">
+      <div>
+        <h3>project config.toml</h3>
+        <textarea id="config-text" spellcheck="false"></textarea>
+        <button id="config-save">save</button>
+      </div>
+      <div>
+        <h3>effective <small>defaults ← repo ← project</small></h3>
+        <pre id="config-effective"></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-run" hidden>
+    <div class="controls">
+      <label>mode <select id="run-mode"></select></label>
+      <label>selection <select id="run-selection"></select></label>
+      <label><input type="checkbox" id="run-force"> force</label>
+      <label><input type="checkbox" id="run-reset"> reset</label>
+      <button id="run-start">run</button>
+      <button id="run-stop" class="danger">stop</button>
+    </div>
+    <div id="run-stages" class="stages"></div>
+    <div id="run-status"></div>
+    <pre id="run-log"></pre>
+  </section>
+
+  <section id="panel-results" hidden>
+    <div class="split">
+      <ul id="result-list" class="rows files"></ul>
+      <div>
+        <h3 id="result-title"></h3>
+        <div id="result-view"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

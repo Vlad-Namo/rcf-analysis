@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rcf-analysis"
+version = "0.1.0"
+description = "Analysis pipeline for radiochromic film dosimetry scans"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{ name = "Vlad Namolosanu" }]
+requires-python = ">=3.11"
+keywords = ["radiochromic film", "dosimetry", "image analysis"]
+dependencies = ["numpy", "opencv-python", "scipy", "plotly"]
+
+[project.urls]
+Repository = "https://github.com/Vlad-Namo/rcf-analysis"
+
+[project.optional-dependencies]
+matplotlib = ["matplotlib"]
+
+[project.scripts]
+rcf = "rcf.cli:main"
+rcf-ui = "rcf.cli:ui"
+
+[tool.setuptools.packages.find]
+include = ["rcf*"]
+
+[tool.setuptools.package-data]
+"rcf.ui" = ["static/*"]

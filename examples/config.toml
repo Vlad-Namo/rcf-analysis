@@ -1,0 +1,21 @@
+# A worked non-default config: fractionation arms split into separate
+# conditions that share one colour reference per film type.
+# See config.example.toml for every available key and its default.
+
+[colour_space]
+mode = "shared"      # y_m and y_s both resolve to space "y"
+
+[corners]
+padding = 20
+
+[sweep]
+n = 200
+
+[measure]
+method = "both"      # write circle_minus_mask and xor side by side
+
+[selections]
+all      = {}
+quick    = { limit = 1 }                    # one replicate per group, for a fast pass
+yellow   = { space = "y" }
+top_dose = { dose = 150 }

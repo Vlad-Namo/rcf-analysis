@@ -1,0 +1,21 @@
+# Every project's data, intermediates, results and local config.
+# See README for the expected Projects/<name>/Input/ layout.
+Projects/
+
+# Repo-level local configuration; config.example.toml is the documented template.
+# Anchored, so examples/config.toml is still tracked.
+/config.toml
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+.idea/
+.vscode/
+.DS_Store
+
+# Packaging build output
+build/
+dist/
+*.egg-info/
